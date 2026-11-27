@@ -40,7 +40,7 @@ export default function Testimonials() {
           eyebrow="Depoimentos"
           title="O que dizem os"
           highlight="vendedores"
-          subtitle="Três ângulos diferentes: volume, previsibilidade e tempo. Textos reais a confirmar com autorização de nome e imagem."
+          subtitle="Resultados reais de pessoas reais, que vivem da vendas de cotas todos os dias!"
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -53,16 +53,7 @@ export default function Testimonials() {
                     Seu navegador não suporta o elemento de vídeo.
                   </video>
                 </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#8a6d0b]">
-                    {item.angle}
-                  </span>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-[#4a4a4a]">{item.quote}</p>
-                  <div className="mt-5 border-t border-[rgba(201,162,39,0.3)] pt-4">
-                    <div className="font-bold text-[#0a0a0a]">[nome a confirmar]</div>
-                    <div className="text-sm text-[#6d6d6d]">{item.operation}</div>
-                  </div>
-                </div>
+              
               </TiltCard>
             </Reveal>
           ))}
