@@ -1,9 +1,11 @@
 import { ShieldAlert } from 'lucide-react';
 import { Reveal, SectionHeading, TiltCard } from '../ui';
+import cliente1 from '../../assets/Resultados/Cliente-1.png';
+import cliente2 from '../../assets/Resultados/Cliente-2.png';
 
 const CLIENTS = [
-  { label: 'Cliente 1', sales: 'R$ 7.202.833,70', count: '19', ticket: 'R$ 379 mil' },
-  { label: 'Cliente 2', sales: 'R$ 6.933.471,82', count: '15', ticket: 'R$ 462 mil' },
+  { label: 'Cliente 1', image: cliente1, sales: 'R$ 7.202.833,70', count: '19', ticket: 'R$ 379 mil' },
+  { label: 'Cliente 2', image: cliente2, sales: 'R$ 6.933.471,82', count: '15', ticket: 'R$ 462 mil' },
 ];
 
 /** 5.5 — Resultados reais de clientes. */
@@ -26,6 +28,12 @@ export default function Results() {
                 <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#e8c766]">
                   {client.label}
                 </span>
+                <img
+                  src={client.image}
+                  alt={`Print do CRM com as vendas ganhas do ${client.label}`}
+                  loading="lazy"
+                  className="mt-5 w-full rounded-xl border border-[rgba(201,162,39,0.3)]"
+                />
                 <div className="mt-5">
                   <span className="text-xs uppercase tracking-[0.14em] text-[#b8b8b8]">Vendas ganhas</span>
                   <div className="bf-display mt-1 text-3xl font-extrabold text-[#e8c766] sm:text-4xl">

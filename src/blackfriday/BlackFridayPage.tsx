@@ -61,7 +61,7 @@ export default function BlackFridayPage() {
       <QualificationForm selectedPlan={selectedPlan} onChangePlan={setSelectedPlan} />
       <Faq />
       <FinalCta />
-      <BfFooter />
+  
 
       <SocialProofToasts />
     </div>
