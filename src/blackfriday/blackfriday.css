@@ -1,0 +1,313 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap');
+
+/* ============================================================
+   Black Friday Eixo Representantes — sistema visual
+   ============================================================ */
+
+.bf-scope {
+  --bf-black: #0a0a0a;
+  --bf-graphite: #141414;
+  --bf-white: #ffffff;
+  --bf-muted: #b8b8b8;
+  --bf-gold: #c9a227;
+  --bf-gold-light: #e8c766;
+  --bf-gold-ink: #8a6d0b;
+  --bf-cream: #f7f5f0;
+  --bf-cream-deep: #fbf6e6;
+  --bf-border: rgba(201, 162, 39, 0.3);
+
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: var(--bf-black);
+  color: var(--bf-white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.bf-scope h1,
+.bf-scope h2,
+.bf-scope h3,
+.bf-scope h4,
+.bf-display {
+  font-family: 'Poppins', 'Inter', ui-sans-serif, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.bf-scope ::selection {
+  background: var(--bf-gold);
+  color: #000;
+}
+
+.bf-gold-text {
+  color: var(--bf-gold-light);
+}
+
+.bf-scope ::-webkit-scrollbar {
+  width: 10px;
+}
+.bf-scope ::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+.bf-scope ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c9a227, #8a6d0b);
+  border-radius: 999px;
+}
+
+/* ---------- 3D primitives ---------- */
+
+.bf-perspective {
+  perspective: 1400px;
+}
+.bf-preserve {
+  transform-style: preserve-3d;
+}
+.bf-backface {
+  backface-visibility: hidden;
+}
+
+/* camada com parallax de mouse (usa variáveis --bf-mx / --bf-my de -0.5 a 0.5) */
+.bf-layer {
+  transform: translate3d(
+    calc(var(--bf-mx, 0) * var(--bf-depth, 20) * 1px),
+    calc(var(--bf-my, 0) * var(--bf-depth, 20) * 1px),
+    0
+  );
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* ---------- Reveal on scroll ---------- */
+
+.bf-reveal {
+  opacity: 0;
+  transform: translate3d(0, 42px, 0) scale(0.985);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 0.84, 0.44, 1),
+    transform 0.9s cubic-bezier(0.16, 0.84, 0.44, 1);
+  will-change: opacity, transform;
+}
+.bf-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ---------- Cartões com tilt 3D ---------- */
+
+.bf-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  will-change: transform;
+}
+.bf-tilt__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    240px circle at var(--bf-glare-x, 50%) var(--bf-glare-y, 50%),
+    rgba(232, 199, 102, 0.22),
+    rgba(232, 199, 102, 0) 62%
+  );
+}
+.bf-tilt:hover .bf-tilt__glare {
+  opacity: 1;
+}
+
+/* ---------- Botão dourado ---------- */
+
+.bf-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.bf-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+.bf-btn:hover::after {
+  left: 130%;
+}
+.bf-btn:hover {
+  box-shadow: 0 18px 46px -14px rgba(232, 199, 102, 0.75);
+  transform: translateY(-2px);
+}
+.bf-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* ---------- Faixas em movimento ---------- */
+
+.bf-marquee {
+  display: flex;
+  width: max-content;
+  animation: bf-marquee-scroll var(--bf-marquee-duration, 48s) linear infinite;
+}
+.bf-marquee__group {
+  display: flex;
+  flex-shrink: 0;
+}
+.bf-marquee--reverse {
+  animation-direction: reverse;
+}
+@keyframes bf-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------- Orbes de luz e fundos ---------- */
+
+.bf-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: bf-float 12s ease-in-out infinite;
+}
+@keyframes bf-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -28px, 0) scale(1.06);
+  }
+}
+
+.bf-grid-floor {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46vh;
+  background-image:
+    linear-gradient(rgba(201, 162, 39, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 162, 39, 0.35) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(560px) rotateX(74deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, #000 5%, transparent 78%);
+  -webkit-mask-image: linear-gradient(to top, #000 5%, transparent 78%);
+  animation: bf-grid-move 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes bf-grid-move {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 64px;
+  }
+}
+
+.bf-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* brilho dourado que respira */
+.bf-glow-pulse {
+  animation: bf-glow 4.5s ease-in-out infinite;
+}
+@keyframes bf-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* linha de destaque dourada */
+.bf-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.7), transparent);
+}
+
+/* selo pílula */
+.bf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* etapas / acordeões */
+.bf-step-line {
+  background: linear-gradient(180deg, rgba(201, 162, 39, 0.6), rgba(201, 162, 39, 0));
+}
+
+.bf-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bf-accordion-body.is-open {
+  grid-template-rows: 1fr;
+}
+.bf-accordion-body > div {
+  overflow: hidden;
+}
+
+/* brilho de foco acessível */
+.bf-scope :focus-visible {
+  outline: 2px solid var(--bf-gold-light);
+  outline-offset: 3px;
+}
+
+/* avisos flutuantes */
+.bf-toast {
+  animation: bf-toast-in 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes bf-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- Acessibilidade: movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-scope *,
+  .bf-scope *::before,
+  .bf-scope *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .bf-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .bf-layer {
+    transform: none;
+  }
+  .bf-marquee {
+    animation: none;
+  }
+}
