@@ -5,15 +5,16 @@ const initialFormData = {
   name: '',
   whatsapp: '',
   email: '',
-  instagram: '',
-  website: '',
+  cnpj: '',
   city: '',
   state: '',
   country: 'Brasil',
   isRepresentative: '',
   segment: '',
   currentRevenue: '',
-  desiredLeads: '',
+  sellersCount: '',
+  weeklyAdBudget: '',
+  marketingTeamBudget: '',
 };
 
 const getRedirectUrl = (formData: typeof initialFormData) => {
@@ -180,39 +181,6 @@ export default function Form() {
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="instagram" className="block text-sm font-semibold text-gray-700 mb-2">
-                    @ do Instagram *
-                  </label>
-                  <input
-                    type="text"
-                    id="instagram"
-                    name="instagram"
-                    required
-                    value={formData.instagram}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#b8974c] focus:outline-none transition-colors"
-                    placeholder="@seuinstagram"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="website" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Site (opcional)
-                  </label>
-                  <input
-                    type="url"
-                    id="website"
-                    name="website"
-                    value={formData.website}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#b8974c] focus:outline-none transition-colors"
-                    placeholder="https://seusite.com.br"
-                  />
-                </div>
-              </div>
-
               <div className="grid md:grid-cols-3 gap-6">
                 <div>
                   <label htmlFor="city" className="block text-sm font-semibold text-gray-700 mb-2">
@@ -291,6 +259,22 @@ export default function Form() {
               </div>
 
               <div>
+                <label htmlFor="cnpj" className="block text-sm font-semibold text-gray-700 mb-2">
+                  CNPJ *
+                </label>
+                <input
+                  type="text"
+                  id="cnpj"
+                  name="cnpj"
+                  required
+                  value={formData.cnpj}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#b8974c] focus:outline-none transition-colors"
+                  placeholder="00.000.000/0000-00"
+                />
+              </div>
+
+              <div>
                 <label htmlFor="isRepresentative" className="block text-sm font-semibold text-gray-700 mb-2">
                   Você já atua como representante de consórcio? *
                 </label>
@@ -343,32 +327,70 @@ export default function Form() {
                   className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#b8974c] focus:outline-none transition-colors"
                 >
                   <option value="">Selecione uma opção</option>
-                  <option value="nao-faturo">Ainda Não faturo</option>
-                  <option value="ate-500k">Até 500 mil/mês</option>
+                 
                   <option value="500k-1M">500 mil a 1 milhão/mês</option>
                   <option value="1M-2M">1 milhão a 2 milhões/mês</option>
                   <option value="2M-4M">2 milhões a 4 milhões/mês</option>
                   <option value="acima-4M">Acima de 4 milhões/mês</option>
+                  <option value="nao-faturo">Ainda não vendo esses valores</option>
                 </select>
               </div>
 
               <div>
-                <label htmlFor="desiredLeads" className="block text-sm font-semibold text-gray-700 mb-2">
-                  Quantos leads qualificados você deseja receber por dia? *
+                <label htmlFor="sellersCount" className="block text-sm font-semibold text-gray-700 mb-2">
+                  Quantos vendedores trabalham na sua operação atual? *
                 </label>
                 <select
-                  id="desiredLeads"
-                  name="desiredLeads"
+                  id="sellersCount"
+                  name="sellersCount"
                   required
-                  value={formData.desiredLeads}
+                  value={formData.sellersCount}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#b8974c] focus:outline-none transition-colors"
                 >
                   <option value="">Selecione uma opção</option>
-                  <option value="5-10">5 a 10 leads/dia</option>
-                  <option value="10-20">10 a 20 leads/dia</option>
-                  <option value="20-30">20 a 30 leads/dia</option>
-                  <option value="acima-30">Acima de 30 leads/dia</option>
+                  <option value="somente_eu">Somente Eu</option>
+                  <option value="2_a_5">2 a 5 vendedores</option>
+                  <option value="acima_5">Acima de 5 vendedores</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="weeklyAdBudget" className="block text-sm font-semibold text-gray-700 mb-2">
+                  Quanto você pode investir por semana em anúncios? *
+                </label>
+                <select
+                  id="weeklyAdBudget"
+                  name="weeklyAdBudget"
+                  required
+                  value={formData.weeklyAdBudget}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#b8974c] focus:outline-none transition-colors"
+                >
+                  <option value="">Selecione uma opção</option>
+                  <option value="300">R$ 300/ semana</option>
+                  <option value="500">R$ 500/ semana</option>
+                  <option value="1000">R$ 1.000/ semana</option>
+                  <option value="nao">Não consigo investir esses valores</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="marketingTeamBudget" className="block text-sm font-semibold text-gray-700 mb-2">
+                  Quanto você pode investir em um time de marketing? *
+                </label>
+                <select
+                  id="marketingTeamBudget"
+                  name="marketingTeamBudget"
+                  required
+                  value={formData.marketingTeamBudget}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#b8974c] focus:outline-none transition-colors"
+                >
+                  <option value="">Selecione uma opção</option>
+                  <option value="1400">R$ 1.400/mês</option>
+                  <option value="2000">R$ 2.000/mês</option>
+                  <option value="nao">Não consigo ter um time agora</option>
                 </select>
               </div>
 

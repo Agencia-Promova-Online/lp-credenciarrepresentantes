@@ -1,0 +1,323 @@
+/* ============================================================
+   Funil de Qualificação Eixo — sistema visual
+   Dark mode, tela cheia estilo formulário. Somente CSS puro.
+   ============================================================ */
+
+.qa-scope {
+  --qa-bg: #0d0d0d;
+  --qa-card: #161616;
+  --qa-border: rgba(255, 255, 255, 0.12);
+  --qa-gold-500: #b8974c;
+  --qa-gold-400: #c9a05a;
+  --qa-gold-200: #e2cf9d;
+  --qa-gold-100: #f3e7c7;
+  --qa-text: #ffffff;
+  --qa-muted: rgba(255, 255, 255, 0.6);
+  --qa-danger: #f87171;
+
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: var(--qa-bg);
+  color: var(--qa-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.qa-scope h1,
+.qa-scope h2,
+.qa-scope h3,
+.qa-scope h4 {
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.qa-scope ::selection {
+  background: var(--qa-gold-500);
+  color: #000;
+}
+
+/* ---------- Botões ---------- */
+
+.qa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  border-radius: 0.75rem;
+  padding: 1rem 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 150ms ease, transform 150ms ease, background-color 150ms ease,
+    border-color 150ms ease, opacity 150ms ease;
+}
+.qa-btn:active {
+  transform: scale(0.98);
+}
+.qa-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.qa-btn-primary {
+  background-image: linear-gradient(to right, var(--qa-gold-400), var(--qa-gold-500));
+  color: #0d0d0d;
+}
+.qa-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.qa-btn-secondary {
+  border: 1px solid var(--qa-gold-500);
+  color: var(--qa-gold-200);
+  background: transparent;
+}
+.qa-btn-secondary:hover:not(:disabled) {
+  background-color: rgba(184, 151, 76, 0.1);
+}
+.qa-btn-arrow {
+  transition: transform 150ms ease;
+}
+.qa-btn:hover .qa-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Opção de resposta ---------- */
+
+.qa-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 1rem;
+  min-height: 56px;
+  border-radius: 0.75rem;
+  border: 1px solid var(--qa-border);
+  background: transparent;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease, transform 150ms ease;
+}
+.qa-option:hover {
+  border-color: var(--qa-gold-500);
+}
+.qa-option:active {
+  transform: scale(0.99);
+}
+.qa-option.is-selected {
+  border-color: var(--qa-gold-400);
+  background-color: rgba(184, 151, 76, 0.15);
+}
+.qa-option__badge {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: 1px solid var(--qa-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--qa-gold-200);
+  transition: all 200ms ease;
+}
+.qa-option.is-selected .qa-option__badge {
+  border-color: var(--qa-gold-400);
+  background-color: var(--qa-gold-500);
+  color: #0d0d0d;
+}
+
+/* ---------- Input (linha inferior) ---------- */
+
+.qa-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid var(--qa-border);
+  background: transparent;
+  padding: 0.5rem 0;
+  font-size: 1.5rem;
+  color: var(--qa-text);
+  outline: none;
+  transition: border-color 200ms ease;
+}
+.qa-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+.qa-input:focus {
+  border-color: var(--qa-gold-400);
+}
+@media (min-width: 768px) {
+  .qa-input {
+    font-size: 1.875rem;
+  }
+}
+
+.qa-focus-ring:focus-visible {
+  outline: 2px solid var(--qa-gold-400);
+  outline-offset: 2px;
+}
+
+.qa-scope select.qa-input {
+  cursor: pointer;
+  appearance: none;
+}
+.qa-scope select.qa-input option {
+  background-color: var(--qa-card);
+  color: var(--qa-text);
+}
+
+/* ---------- Barra de progresso ---------- */
+
+.qa-progress {
+  height: 4px;
+  background-color: var(--qa-gold-500);
+  transition: width 500ms ease;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes qa-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.qa-intro-item {
+  animation: qa-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes qa-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.qa-step-enter {
+  animation: qa-step-in 350ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.qa-video-overlay {
+  transition: opacity 200ms ease;
+}
+
+/* ---------- Acordeão ---------- */
+
+.qa-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms ease;
+}
+.qa-accordion-body.is-open {
+  grid-template-rows: 1fr;
+}
+.qa-accordion-body > div {
+  overflow: hidden;
+}
+
+/* ---------- Carrossel horizontal ---------- */
+
+.qa-scroll-x {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.qa-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+.qa-scroll-x > * {
+  scroll-snap-align: center;
+  flex: 0 0 auto;
+}
+
+/* ---------- Full-page slide-over (intro e funil) ---------- */
+
+.qa-fullpage {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--qa-bg);
+}
+
+.qa-fullpage__panel {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--qa-bg);
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.25);
+  transform-origin: center top;
+  will-change: transform;
+  transition: transform 700ms cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.qa-fullpage__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background-color: #000;
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.qa-fullpage__dots {
+  position: fixed;
+  top: 50%;
+  right: 16px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateY(-50%);
+}
+
+.qa-fullpage__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: background-color 300ms ease, transform 300ms ease;
+}
+.qa-fullpage__dot.is-active {
+  background-color: #b8974c;
+  transform: scale(1.15);
+}
+
+@media (max-width: 767px) {
+  .qa-fullpage__dots {
+    right: 8px;
+  }
+  .qa-fullpage__dot {
+    width: 8px;
+    height: 8px;
+  }
+  .qa-fullpage__panel {
+    transition-duration: 500ms;
+  }
+}
+
+/* ---------- Acessibilidade: menos movimento ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .qa-scope *,
+  .qa-scope *::before,
+  .qa-scope *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

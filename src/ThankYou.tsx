@@ -1,6 +1,29 @@
 import { useSearchParams } from 'react-router-dom';
 import { CheckCircle, ArrowRight, MessageCircle, Clock, Smartphone } from 'lucide-react';
 
+const closingSteps = [
+  {
+    title: 'Reunião com o diretor de marketing',
+    text: 'Ele apresenta o contrato, explica cada ponto e tira todas as suas dúvidas.',
+  },
+  {
+    title: 'Pagamento',
+    text: 'Confirmado o pagamento, sua estrutura entra na fila de implementação.',
+  },
+  {
+    title: 'Grupo de WhatsApp',
+    text: 'Criamos o grupo com você e o time que vai cuidar da sua estrutura.',
+  },
+  {
+    title: 'Configuração da estrutura de marketing',
+    text: 'Montamos campanhas, CRM e criativos do seu negócio.',
+  },
+  {
+    title: 'Primeira reunião de resultados',
+    text: 'Em até 7 dias, o time apresenta os primeiros números.',
+  },
+];
+
 export default function ThankYou() {
   const [searchParams] = useSearchParams();
   const isConditionalFlow = searchParams.get('perfil') === 'triagem';
@@ -20,9 +43,7 @@ export default function ThankYou() {
           
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
             {isConditionalFlow ? (
-              <>
-                Cadastro Recebido com <span className="text-green-600">Sucesso!</span>
-              </>
+              'Recebemos seus dados'
             ) : (
               <>
                 Solicitação Recebida com <span className="text-green-600">Sucesso!</span>
@@ -32,7 +53,7 @@ export default function ThankYou() {
           
           <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
             {isConditionalFlow
-              ? 'Recebemos seus dados. Como voce ainda nao atua como representante ou ainda nao fatura com consorcio, nossa equipe fara uma triagem inicial para entender o melhor proximo passo para o seu momento.'
+              ? 'Pelas suas respostas, a estrutura Eixo ainda não é o próximo passo para o seu momento. Ela foi desenhada para representantes que já vendem e têm verba para mídia.'
               : 'Obrigado pelo seu interesse em fazer parte do nosso time. Seus dados ja estao com nossa equipe de expansao.'}
           </p>
 
@@ -42,11 +63,11 @@ export default function ThankYou() {
                 <Clock className="w-6 h-6 text-blue-600" />
               </div>
               <h3 className="text-lg font-bold text-blue-900 mb-2">
-                {isConditionalFlow ? 'Triagem Inicial' : 'Análise de Perfil'}
+                {isConditionalFlow ? 'Análise do seu perfil' : 'Análise de Perfil'}
               </h3>
               <p className="text-blue-800/80 text-sm">
                 {isConditionalFlow
-                  ? 'Nossa equipe vai avaliar seu momento comercial e identificar se esta estrutura ja faz sentido para voce agora.'
+                  ? 'Nossa equipe avalia o seu momento comercial. Se o perfil se aproximar do que a estrutura exige, entramos em contato.'
                   : 'Nossos especialistas analisarao suas informacoes para identificar a melhor oportunidade para sua regiao.'}
               </p>
             </div>
@@ -56,15 +77,60 @@ export default function ThankYou() {
                 <MessageCircle className="w-6 h-6 text-green-600" />
               </div>
               <h3 className="text-lg font-bold text-green-900 mb-2">
-                {isConditionalFlow ? 'Orientação do Time' : 'Contato do Gestor'}
+                {isConditionalFlow ? 'Quando voltar' : 'Contato do Gestor'}
               </h3>
               <p className="text-green-800/80 text-sm">
                 {isConditionalFlow
-                  ? 'Se o seu perfil estiver alinhado, entraremos em contato via WhatsApp para orientar os proximos passos.'
+                  ? 'Quando você estiver vendendo com consórcio e tiver verba para anúncios, responda de novo as perguntas.'
                   : 'Um de nossos gestores entrara em contato via WhatsApp nas proximas 24 horas uteis.'}
               </p>
             </div>
           </div>
+
+          {!isConditionalFlow ? (
+            <div className="mb-12 text-left">
+              <h4 className="text-lg font-bold text-gray-900 text-center">Seu processo de fechamento</h4>
+              <p className="text-sm text-gray-500 text-center mt-1 mb-6">
+                Veja em qual etapa você está agora.
+              </p>
+              <ol className="space-y-4">
+                {closingSteps.map((step, index) => {
+                  const isCurrent = index === 0;
+                  return (
+                    <li key={step.title} className="flex gap-4">
+                      <div className="flex flex-col items-center">
+                        <div
+                          className={
+                            isCurrent
+                              ? 'w-8 h-8 shrink-0 rounded-full bg-[#b8974c] text-white flex items-center justify-center text-sm font-bold'
+                              : 'w-8 h-8 shrink-0 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center text-sm font-bold'
+                          }
+                        >
+                          {index + 1}
+                        </div>
+                        {index < closingSteps.length - 1 ? (
+                          <div className="w-px flex-1 bg-gray-200 my-1" />
+                        ) : null}
+                      </div>
+                      <div className="pb-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className={isCurrent ? 'font-bold text-gray-900' : 'font-semibold text-gray-700'}>
+                            {step.title}
+                          </p>
+                          {isCurrent ? (
+                            <span className="text-[10px] font-bold uppercase tracking-wide text-[#b8974c] bg-[#f7f1e3] px-2 py-0.5 rounded-full">
+                              Você está aqui
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="text-sm text-gray-500 mt-0.5">{step.text}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ) : null}
 
           <div className="bg-gray-50 rounded-2xl p-6 mb-10 border border-gray-100">
             <h4 className="font-semibold text-gray-900 mb-4 flex items-center justify-center gap-2">
@@ -73,7 +139,7 @@ export default function ThankYou() {
             </h4>
             <p className="text-gray-500 text-sm">
               {isConditionalFlow
-                ? 'Se o seu perfil avancar na triagem, nosso contato sera realizado pelo numero informado no formulario. Verifique se o numero esta correto e fique de olho nas notificacoes.'
+                ? 'Fique atento ao seu WhatsApp. Se houver contato, ele será feito pelo número informado no formulário.'
                 : 'Nosso contato sera realizado atraves do numero informado no formulario. Verifique se o numero esta correto e fique de olho nas notificacoes.'}
             </p>
           </div>
@@ -83,14 +149,16 @@ export default function ThankYou() {
               href="/" 
               className="block w-full py-4 bg-[#b8974c] text-white font-bold rounded-xl hover:bg-[#a7863d] hover:shadow-lg hover:shadow-[#b8974c]/30 transition-all duration-300 flex items-center justify-center gap-2 group"
             >
-              Voltar para a Página Inicial
+              {isConditionalFlow ? 'Voltar para a página inicial' : 'Voltar para a Página Inicial'}
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </a>
           </div>
           
           <div className="mt-8 pt-8 border-t border-gray-100">
             <p className="text-xs text-gray-400">
-              © {new Date().getFullYear()} Eixo Consórcios. Todos os direitos reservados.
+              {isConditionalFlow
+                ? '© 2026 Eixo Consórcios. Todos os direitos reservados.'
+                : `© ${new Date().getFullYear()} Eixo Consórcios. Todos os direitos reservados.`}
             </p>
           </div>
         </div>
