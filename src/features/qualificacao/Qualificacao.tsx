@@ -4,7 +4,6 @@ import StepChoice from './funnel/StepChoice';
 import StepContact1 from './funnel/StepContact1';
 import StepContact2 from './funnel/StepContact2';
 import StepDecision from './funnel/StepDecision';
-import StepProof from './funnel/StepProof';
 import FloatingCta from './intro/FloatingCta';
 import IntroAudience from './intro/IntroAudience';
 import IntroDeliverables from './intro/IntroDeliverables';
@@ -17,7 +16,7 @@ import IntroProblem from './intro/IntroProblem';
 import IntroTeam from './intro/IntroTeam';
 import IntroTestimonials from './intro/IntroTestimonials';
 import FullPageStack from './FullPageStack';
-import { COVER_STEPS, STEPS, type Step } from './config';
+import { STEPS, type Step } from './config';
 import { captureAttribution, track } from './tracking';
 import { useFunnel } from './useFunnel';
 import './qualificacao.css';
@@ -37,7 +36,6 @@ export default function Qualificacao() {
     confirmDecision,
     declineDecision,
     submitContact1,
-    advance,
     finish,
     introIndex,
     introDeparted,
@@ -74,7 +72,6 @@ export default function Qualificacao() {
         />
       );
     }
-    if (current.kind === 'proof') return <StepProof onSubmit={advance} />;
     if (current.kind === 'decision') {
       return (
         <StepDecision
@@ -101,26 +98,6 @@ export default function Qualificacao() {
   };
 
   if (mode === 'funnel') {
-    if (COVER_STEPS) {
-      return (
-        <div className="qa-scope">
-          <FullPageStack index={stepIndex} gestures={false} showDots={false} flowMode="active">
-            {STEPS.map((current, index) => (
-              <div key={current.id}>
-                <FunnelHeader
-                  stepNumber={index + 1}
-                  total={total}
-                  progressLabel={'progressLabel' in current ? current.progressLabel : undefined}
-                  onBack={back}
-                />
-                <main className="mx-auto max-w-3xl px-6 py-10 sm:py-16">{renderStep(current)}</main>
-              </div>
-            ))}
-          </FullPageStack>
-        </div>
-      );
-    }
-
     const progressLabel = 'progressLabel' in step ? step.progressLabel : undefined;
 
     return (

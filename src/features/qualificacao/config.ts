@@ -1,11 +1,5 @@
 import { funnelCopy } from './copy';
 
-/**
- * Ativa a mesma transição de cobertura (slide-over de 700 ms) entre as etapas
- * do funil. Quando false, o funil volta ao fade com translateY de 14 px.
- */
-export const COVER_STEPS: boolean = true;
-
 /** Campos coletados no funil. As chaves são iguais às chaves do payload do webhook. */
 export type FunnelField =
   | 'name'
@@ -35,7 +29,6 @@ export type StepId =
   | 'representante'
   | 'segmento'
   | 'time'
-  | 'prova'
   | 'faturamento'
   | 'verba'
   | 'verbaTime'
@@ -56,7 +49,6 @@ export type Step =
   | ChoiceStep
   | { id: StepId; kind: 'contact1' }
   | { id: StepId; kind: 'contact2' }
-  | { id: StepId; kind: 'proof'; progressLabel?: string }
   | { id: StepId; kind: 'decision'; progressLabel?: string };
 
 /** Perguntas que eliminam o lead quando a opção escolhida está marcada como `out`. */
@@ -99,13 +91,9 @@ export const STEPS: Step[] = [
     options: withOutFlag('time', funnelCopy.time.options),
   },
   {
-    id: 'prova',
-    kind: 'proof',
-    progressLabel: funnelCopy.header.progressLabels[5],
-  },
-  {
     id: 'faturamento',
     kind: 'choice',
+    progressLabel: funnelCopy.header.progressLabels[5],
     field: 'currentRevenue',
     title: funnelCopy.faturamento.title,
     support: funnelCopy.faturamento.support,
@@ -130,7 +118,7 @@ export const STEPS: Step[] = [
   {
     id: 'decisao',
     kind: 'decision',
-    progressLabel: funnelCopy.header.progressLabels[9],
+    progressLabel: funnelCopy.header.progressLabels[8],
   },
   { id: 'contato2', kind: 'contact2' },
 ];

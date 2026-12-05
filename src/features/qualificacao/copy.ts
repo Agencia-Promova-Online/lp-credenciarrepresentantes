@@ -189,7 +189,7 @@ export const funnelCopy = {
     back: 'Voltar',
     progressLabels: {
       5: 'Metade do caminho',
-      9: 'Falta só a decisão final',
+      8: 'Falta só a decisão final',
     } as Record<number, string>,
   },
 

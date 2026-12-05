@@ -16,14 +16,20 @@ import { funnelCopy } from './copy';
 
 const PROGRESS_KEY = 'qa_progress';
 const LEAD1_KEY = 'qa_lead1_sent';
+const PROGRESS_VERSION = 2;
 
 type Mode = 'intro' | 'funnel';
 
-type SavedProgress = { stepIndex: number; answers: Answers };
+type SavedProgress = { stepIndex: number; answers: Answers; version?: number };
 
 function clampStep(value: number): number {
   if (Number.isNaN(value)) return 0;
   return Math.min(Math.max(value, 0), TOTAL_STEPS - 1);
+}
+
+/** Ajusta o progresso salvo antes da remoção da etapa de depoimento. */
+function migrateRemovedProofStep(value: number): number {
+  return value > 4 ? value - 1 : value;
 }
 
 function loadProgress(): SavedProgress | null {
@@ -31,9 +37,13 @@ function loadProgress(): SavedProgress | null {
     const raw = sessionStorage.getItem(PROGRESS_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<SavedProgress>;
+    const storedIndex = Number(parsed.stepIndex ?? 0);
+    const stepIndex =
+      parsed.version === PROGRESS_VERSION ? storedIndex : migrateRemovedProofStep(storedIndex);
     return {
-      stepIndex: clampStep(Number(parsed.stepIndex ?? 0)),
+      stepIndex: clampStep(stepIndex),
       answers: { ...EMPTY_ANSWERS, ...(parsed.answers ?? {}) },
+      version: PROGRESS_VERSION,
     };
   } catch {
     return null;
@@ -52,7 +62,11 @@ function readStepFromHash(): number | null {
   const hash = window.location.hash;
   if (!hash.startsWith('#etapa-')) return null;
   const value = Number(hash.slice('#etapa-'.length));
-  return Number.isNaN(value) ? null : clampStep(value - 1);
+  if (Number.isNaN(value)) return null;
+  const state = window.history.state as { qa?: string; version?: number } | null;
+  const oldFunnelEntry = state?.qa === 'funnel' && state.version !== PROGRESS_VERSION;
+  const stepIndex = value - 1;
+  return clampStep(oldFunnelEntry ? migrateRemovedProofStep(stepIndex) : stepIndex);
 }
 
 /** Lê o painel da intro a partir de `#secao-N` (1-based). */
@@ -88,7 +102,10 @@ export function useFunnel() {
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(PROGRESS_KEY, JSON.stringify({ stepIndex, answers }));
+      sessionStorage.setItem(
+        PROGRESS_KEY,
+        JSON.stringify({ version: PROGRESS_VERSION, stepIndex, answers }),
+      );
     } catch {
       /* sessão indisponível */
     }
@@ -113,7 +130,7 @@ export function useFunnel() {
 
   const goTo = useCallback((value: number) => {
     const next = clampStep(value);
-    window.history.pushState({ qa: 'funnel' }, '', `#etapa-${next + 1}`);
+    window.history.pushState({ qa: 'funnel', version: PROGRESS_VERSION }, '', `#etapa-${next + 1}`);
     setStepIndex(next);
     window.scrollTo(0, 0);
   }, []);
@@ -129,7 +146,11 @@ export function useFunnel() {
     trackCustom('QualificacaoInicio');
     setIntroDeparted(true);
     setMode('funnel');
-    window.history.pushState({ qa: 'funnel' }, '', `#etapa-${stepRef.current + 1}`);
+    window.history.pushState(
+      { qa: 'funnel', version: PROGRESS_VERSION },
+      '',
+      `#etapa-${stepRef.current + 1}`,
+    );
     window.scrollTo(0, 0);
   }, []);
 
@@ -220,11 +241,6 @@ export function useFunnel() {
     [goTo],
   );
 
-  const advance = useCallback(() => {
-    trackCustom('QualificacaoEtapa', { etapa: stepRef.current + 1 });
-    goTo(stepRef.current + 1);
-  }, [goTo]);
-
   const finish = useCallback(
     async (patch: Partial<Answers>) => {
       if (busyRef.current) return;
@@ -271,14 +287,11 @@ export function useFunnel() {
           event.preventDefault();
           void selectOption(step, step.options[index]);
         }
-      } else if (step.kind === 'proof' && event.key === 'Enter') {
-        event.preventDefault();
-        advance();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [mode, selectOption, advance]);
+  }, [mode, selectOption]);
 
   return {
     mode,
@@ -294,7 +307,6 @@ export function useFunnel() {
     confirmDecision,
     declineDecision,
     submitContact1,
-    advance,
     finish,
     introIndex,
     introDeparted,
