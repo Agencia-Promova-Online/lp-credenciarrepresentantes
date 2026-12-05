@@ -10,7 +10,6 @@ import IntroAudience from './intro/IntroAudience';
 import IntroDeliverables from './intro/IntroDeliverables';
 import IntroFaq from './intro/IntroFaq';
 import IntroFinalCta from './intro/IntroFinalCta';
-import IntroFooter from './intro/IntroFooter';
 import IntroHero from './intro/IntroHero';
 import IntroNumbers from './intro/IntroNumbers';
 import IntroPillars from './intro/IntroPillars';
@@ -152,13 +151,8 @@ export default function Qualificacao() {
         <IntroAudience />
         <IntroDeliverables />
         <IntroTeam />
-        <IntroFaq />
-        <div>
-          <IntroFinalCta onStart={start} />
-          <IntroFooter />
-        </div>
+        <IntroFinalCta onStart={start} />
       </FullPageStack>
     </div>
   );
 }
-feat(qualificacao): intro em full-page slide-over e cobertura nas etapas do funil

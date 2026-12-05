@@ -3,12 +3,12 @@ import { teamCopy } from '../copy';
 
 export default function IntroTeam() {
   return (
-    <section className="border-t border-white/5 px-6 py-20 sm:py-28">
-      <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
+    <section className="border-t border-white/5 px-6 py-10 md:py-28">
+      <div className="mx-auto grid max-w-5xl items-center gap-5 md:grid-cols-2 md:gap-10">
         <img
           src={equipe}
           alt={teamCopy.alt}
-          className="w-full rounded-2xl border border-[var(--qa-border)]"
+          className="h-[36svh] w-full rounded-2xl border border-[var(--qa-border)] object-cover md:h-auto"
           loading="lazy"
         />
         <div>

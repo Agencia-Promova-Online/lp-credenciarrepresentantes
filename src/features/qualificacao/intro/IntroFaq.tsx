@@ -6,7 +6,7 @@ export default function IntroFaq() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="border-t border-white/5 px-6 py-20 sm:py-28">
+    <section className="border-t border-white/5 px-6 py-10 md:py-28">
       <div className="mx-auto max-w-3xl">
         <h2 className="text-3xl font-extrabold sm:text-4xl">{faqCopy.title}</h2>
 
