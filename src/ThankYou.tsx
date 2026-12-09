@@ -26,7 +26,7 @@ const closingSteps = [
 
 export default function ThankYou() {
   const [searchParams] = useSearchParams();
-  const isConditionalFlow = searchParams.get('perfil') === 'triagem';
+  const isConditionalFlow = searchParams.get('perfil') === 'desqualificado';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex flex-col items-center justify-center p-4">

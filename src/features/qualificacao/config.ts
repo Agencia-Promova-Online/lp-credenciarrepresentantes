@@ -20,7 +20,7 @@ export type Answers = Record<FunnelField, string>;
 export type ChoiceOption = {
   value: string;
   label: string;
-  /** true = elimina o lead e envia para a triagem. */
+  /** true = marca o lead como desqualificado no envio final (não interrompe o funil). */
   out?: boolean;
 };
 

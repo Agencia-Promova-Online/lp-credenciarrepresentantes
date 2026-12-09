@@ -23,7 +23,7 @@ const getRedirectUrl = (formData: typeof initialFormData) => {
     formData.currentRevenue === 'nao-faturo';
 
   return shouldUseConditionalThankYou
-    ? '/obrigado?perfil=triagem'
+    ? '/obrigado?perfil=desqualificado'
     : '/obrigado';
 };
 

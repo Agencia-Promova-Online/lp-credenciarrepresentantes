@@ -10,17 +10,21 @@ import {
   type ChoiceStep,
   type StepId,
 } from './config';
-import { buildPayload, postLead, postLeadWithTimeout } from './api';
+import { buildPayload, postLead } from './api';
 import { track, trackCustom } from './tracking';
 import { funnelCopy } from './copy';
 
 const PROGRESS_KEY = 'qa_progress';
-const LEAD1_KEY = 'qa_lead1_sent';
 const PROGRESS_VERSION = 2;
 
 type Mode = 'intro' | 'funnel';
 
-type SavedProgress = { stepIndex: number; answers: Answers; version?: number };
+type SavedProgress = {
+  stepIndex: number;
+  answers: Answers;
+  disqualifiedBy?: StepId | null;
+  version?: number;
+};
 
 function clampStep(value: number): number {
   if (Number.isNaN(value)) return 0;
@@ -43,6 +47,7 @@ function loadProgress(): SavedProgress | null {
     return {
       stepIndex: clampStep(stepIndex),
       answers: { ...EMPTY_ANSWERS, ...(parsed.answers ?? {}) },
+      disqualifiedBy: parsed.disqualifiedBy ?? null,
       version: PROGRESS_VERSION,
     };
   } catch {
@@ -87,6 +92,10 @@ export function useFunnel() {
     return loadProgress()?.stepIndex ?? 0;
   });
   const [answers, setAnswers] = useState<Answers>(() => loadProgress()?.answers ?? { ...EMPTY_ANSWERS });
+  /** Etapa que desqualificou o lead (resposta negativa ou recusa da decisão). `null` = qualificado. */
+  const [disqualifiedBy, setDisqualifiedBy] = useState<StepId | null>(
+    () => loadProgress()?.disqualifiedBy ?? null,
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   /** Painel atual da intro. Persiste ao entrar/sair do funil para restaurar a posição. */
@@ -98,18 +107,20 @@ export function useFunnel() {
   answersRef.current = answers;
   const stepRef = useRef(stepIndex);
   stepRef.current = stepIndex;
+  const disqualifiedRef = useRef(disqualifiedBy);
+  disqualifiedRef.current = disqualifiedBy;
   const busyRef = useRef(false);
 
   useEffect(() => {
     try {
       sessionStorage.setItem(
         PROGRESS_KEY,
-        JSON.stringify({ version: PROGRESS_VERSION, stepIndex, answers }),
+        JSON.stringify({ version: PROGRESS_VERSION, stepIndex, answers, disqualifiedBy }),
       );
     } catch {
       /* sessão indisponível */
     }
-  }, [stepIndex, answers]);
+  }, [stepIndex, answers, disqualifiedBy]);
 
   useEffect(() => {
     const onPop = () => {
@@ -158,33 +169,17 @@ export function useFunnel() {
     window.history.back();
   }, []);
 
-  const eliminate = useCallback(
-    async (stepId: StepId, merged: Answers) => {
-      setIsSubmitting(true);
-      trackCustom('LeadDesqualificado', { motivo: stepId });
-      const payload = buildPayload(merged, {
-        stage: 'disqualified',
-        qualified: false,
-        perfil: 'triagem',
-        disqualifiedBy: stepId,
-      });
-      await postLeadWithTimeout(payload, 1500);
-      clearProgress();
-      navigate('/obrigado?perfil=triagem', { replace: true });
-    },
-    [navigate],
-  );
-
   const selectOption = useCallback(
-    async (step: ChoiceStep, option: ChoiceOption) => {
+    (step: ChoiceStep, option: ChoiceOption) => {
       if (busyRef.current) return;
       busyRef.current = true;
       const merged = { ...answersRef.current, [step.field]: option.value };
       setAnswers(merged);
 
+      // Resposta negativa não encerra mais o funil: apenas marca o lead como
+      // desqualificado e segue para as próximas perguntas.
       if (option.out) {
-        await eliminate(step.id, merged);
-        return;
+        setDisqualifiedBy((prev) => prev ?? step.id);
       }
 
       setIsSubmitting(true);
@@ -195,7 +190,7 @@ export function useFunnel() {
         goTo(stepRef.current + 1);
       }, 260);
     },
-    [goTo, eliminate],
+    [goTo],
   );
 
   const confirmDecision = useCallback(() => {
@@ -206,36 +201,16 @@ export function useFunnel() {
     goTo(stepRef.current + 1);
   }, [goTo]);
 
-  const declineDecision = useCallback(async () => {
-    if (busyRef.current) return;
-    busyRef.current = true;
-    await eliminate('decisao', answersRef.current);
-  }, [eliminate]);
+  const declineDecision = useCallback(() => {
+    setDisqualifiedBy((prev) => prev ?? 'decisao');
+    goTo(stepRef.current + 1);
+  }, [goTo]);
 
   const submitContact1 = useCallback(
     (patch: Partial<Answers>) => {
       const merged = { ...answersRef.current, ...patch };
       setAnswers(merged);
       trackCustom('QualificacaoEtapa', { etapa: 1 });
-
-      let alreadySent = true;
-      try {
-        alreadySent = sessionStorage.getItem(LEAD1_KEY) === '1';
-        if (!alreadySent) sessionStorage.setItem(LEAD1_KEY, '1');
-      } catch {
-        /* sessão indisponível */
-      }
-
-      if (!alreadySent) {
-        const payload = buildPayload(merged, {
-          stage: 'lead1',
-          qualified: null,
-          perfil: null,
-          disqualifiedBy: null,
-        });
-        void postLead(payload, 1);
-      }
-
       goTo(1);
     },
     [goTo],
@@ -250,11 +225,14 @@ export function useFunnel() {
       const merged = { ...answersRef.current, ...patch };
       setAnswers(merged);
 
+      // Evento único, no fim do formulário, com todas as respostas e o perfil definido
+      // por qualquer resposta negativa anterior.
+      const disqualified = disqualifiedRef.current !== null;
       const payload = buildPayload(merged, {
-        stage: 'complete',
-        qualified: true,
-        perfil: 'qualificado',
-        disqualifiedBy: null,
+        stage: disqualified ? 'disqualified' : 'complete',
+        qualified: !disqualified,
+        perfil: disqualified ? 'desqualificado' : 'qualificado',
+        disqualifiedBy: disqualifiedRef.current,
       });
       const ok = await postLead(payload, 2, 600);
 
@@ -266,8 +244,13 @@ export function useFunnel() {
       }
 
       clearProgress();
-      track('Lead');
-      navigate('/obrigado');
+      if (disqualified) {
+        trackCustom('LeadDesqualificado', { motivo: disqualifiedRef.current });
+        navigate('/obrigado?perfil=desqualificado', { replace: true });
+      } else {
+        track('Lead');
+        navigate('/obrigado');
+      }
     },
     [navigate],
   );

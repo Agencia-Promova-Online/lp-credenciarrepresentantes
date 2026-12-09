@@ -7,12 +7,12 @@ const WEBHOOK_URL = import.meta.env.DEV
   ? '/api/webhook'
   : 'https://n8n.promovaonline.com.br/webhook/leads-lp-captarepresentantes';
 
-export type LeadStage = 'lead1' | 'disqualified' | 'complete';
+export type LeadStage = 'disqualified' | 'complete';
 
 export type LeadPayload = Answers & {
   country: string;
   qualified: boolean | null;
-  perfil: 'qualificado' | 'triagem' | null;
+  perfil: 'qualificado' | 'desqualificado' | null;
   disqualifiedBy: string | null;
   stage: LeadStage;
   monthlyInvestment: number;
@@ -32,7 +32,7 @@ export type LeadPayload = Answers & {
 type PayloadMeta = {
   stage: LeadStage;
   qualified: boolean | null;
-  perfil: 'qualificado' | 'triagem' | null;
+  perfil: 'qualificado' | 'desqualificado' | null;
   disqualifiedBy: string | null;
 };
 
@@ -84,19 +84,4 @@ export async function postLead(
     if (attempt < attempts - 1) await sleep(delayMs);
   }
   return false;
-}
-
-/** Usado na eliminação: espera no máximo `timeoutMs` e segue em frente de qualquer forma. */
-export async function postLeadWithTimeout(
-  payload: LeadPayload,
-  timeoutMs: number,
-): Promise<boolean> {
-  let ok = false;
-  await Promise.race([
-    postLead(payload, 1).then((result) => {
-      ok = result;
-    }),
-    sleep(timeoutMs),
-  ]);
-  return ok;
 }
