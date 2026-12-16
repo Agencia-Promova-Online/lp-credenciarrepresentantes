@@ -17,15 +17,16 @@ const initialFormData = {
   marketingTeamBudget: '',
 };
 
-const getRedirectUrl = (formData: typeof initialFormData) => {
-  const shouldUseConditionalThankYou =
-    formData.isRepresentative === 'nao_representante' ||
-    formData.currentRevenue === 'nao-faturo';
+// Mesmo critério de desqualificação do funil em /qualificacao:
+// qualquer resposta negativa marca o lead como desqualificado.
+const isDisqualified = (formData: typeof initialFormData) =>
+  formData.isRepresentative === 'nao_representante' ||
+  formData.currentRevenue === 'nao-faturo' ||
+  formData.weeklyAdBudget === 'nao' ||
+  formData.marketingTeamBudget === 'nao';
 
-  return shouldUseConditionalThankYou
-    ? '/obrigado?perfil=desqualificado'
-    : '/obrigado';
-};
+const getRedirectUrl = (formData: typeof initialFormData) =>
+  isDisqualified(formData) ? '/obrigado?perfil=desqualificado' : '/obrigado';
 
 export default function Form() {
   const [formData, setFormData] = useState(initialFormData);
@@ -49,10 +50,13 @@ export default function Form() {
     setIsSubmitting(true);
 
     const utmParams = getUTMParams();
+    const disqualified = isDisqualified(formData);
 
     const payload = {
       ...formData,
       ...utmParams,
+      perfil: disqualified ? 'desqualificado' : 'qualificado',
+      qualified: !disqualified,
       url: window.location.href,
       timestamp: new Date().toISOString(),
       userAgent: navigator.userAgent,
