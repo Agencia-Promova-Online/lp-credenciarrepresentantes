@@ -264,10 +264,10 @@ export const funnelCopy = {
     support:
       'A verba de mídia é paga por você, direto na plataforma. A Eixo cuida da gestão.',
     options: [
-      { value: '1200-3000', label: 'R$ 1.200 a R$ 3.000' },
-      { value: '3000-5000', label: 'R$ 3.000 a R$ 5.000' },
-      { value: '5000+', label: 'Acima de R$ 5.000' },
-      { value: 'sem-verba', label: 'Não tenho essa verba para anúncios agora.' },
+      { value: '300', label: 'R$ 300/semana' },
+      { value: '500', label: 'R$ 500/semana' },
+      { value: '1000+', label: 'R$ 1000/semana' },
+      { value: 'sem-budget-ads', label: 'Não tenho essa verba para anúncios agora.' },
     ],
   },
 

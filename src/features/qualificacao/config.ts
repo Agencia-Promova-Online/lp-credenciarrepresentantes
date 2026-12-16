@@ -56,7 +56,6 @@ const OUT_OPTIONS: Partial<Record<StepId, string[]>> = {
   representante: ['nao_representante'],
   faturamento: ['nao-faturo'],
   verba: ['sem-verba'],
-  verbaTime: ['time-nao'],
 };
 
 function withOutFlag(stepId: StepId, options: { value: string; label: string }[]): ChoiceOption[] {

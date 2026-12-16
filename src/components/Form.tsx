@@ -12,8 +12,8 @@ const initialFormData = {
   isRepresentative: '',
   segment: '',
   currentRevenue: '',
-  sellersCount: '',
-  weeklyAdBudget: '',
+  teamSize: '',
+  adBudget: '',
   marketingTeamBudget: '',
 };
 
@@ -22,8 +22,7 @@ const initialFormData = {
 const isDisqualified = (formData: typeof initialFormData) =>
   formData.isRepresentative === 'nao_representante' ||
   formData.currentRevenue === 'nao-faturo' ||
-  formData.weeklyAdBudget === 'nao' ||
-  formData.marketingTeamBudget === 'nao';
+  formData.adBudget === 'nao';
 
 const getRedirectUrl = (formData: typeof initialFormData) =>
   isDisqualified(formData) ? '/obrigado?perfil=desqualificado' : '/obrigado';
@@ -341,14 +340,14 @@ export default function Form() {
               </div>
 
               <div>
-                <label htmlFor="sellersCount" className="block text-sm font-semibold text-gray-700 mb-2">
+                <label htmlFor="teamSize" className="block text-sm font-semibold text-gray-700 mb-2">
                   Quantos vendedores trabalham na sua operação atual? *
                 </label>
                 <select
-                  id="sellersCount"
-                  name="sellersCount"
+                  id="teamSize"
+                  name="teamSize"
                   required
-                  value={formData.sellersCount}
+                  value={formData.teamSize}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#b8974c] focus:outline-none transition-colors"
                 >
@@ -360,14 +359,14 @@ export default function Form() {
               </div>
 
               <div>
-                <label htmlFor="weeklyAdBudget" className="block text-sm font-semibold text-gray-700 mb-2">
+                <label htmlFor="adBudget" className="block text-sm font-semibold text-gray-700 mb-2">
                   Quanto você pode investir por semana em anúncios? *
                 </label>
                 <select
-                  id="weeklyAdBudget"
-                  name="weeklyAdBudget"
+                  id="adBudget"
+                  name="adBudget"
                   required
-                  value={formData.weeklyAdBudget}
+                  value={formData.adBudget}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#b8974c] focus:outline-none transition-colors"
                 >
@@ -392,7 +391,7 @@ export default function Form() {
                   className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#b8974c] focus:outline-none transition-colors"
                 >
                   <option value="">Selecione uma opção</option>
-                  <option value="1400">R$ 1.400/mês</option>
+                  <option value="1400">R$ 300/mês</option>
                   <option value="2000">R$ 2.000/mês</option>
                   <option value="nao">Não consigo ter um time agora</option>
                 </select>
